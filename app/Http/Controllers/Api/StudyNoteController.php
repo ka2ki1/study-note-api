@@ -13,8 +13,13 @@ class StudyNoteController extends Controller
         $query = StudyNote::query();
 
         if ($request->search) {
-            $query->where('title', 'like', '%' . $request->search . '%')
-                ->orWhere('category', 'like', '%' . $request->search . '%');
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->search . '%')
+                    ->orWhere('category', 'like', '%' . $request->search . '%')
+                    ->orWhere('summary', 'like', '%' . $request->search . '%')
+                    ->orWhere('content', 'like', '%' . $request->search . '%')
+                    ->orWhere('memo', 'like', '%' . $request->search . '%');
+            });
         }
 
         if ($request->category) {
@@ -35,6 +40,7 @@ class StudyNoteController extends Controller
             'content' => $request->content,
             'example_code' => $request->example_code,
             'memo' => $request->memo,
+            'image_data' => $request->image_data,
         ]);
 
         return response()->json($studyNote, 201);
@@ -54,6 +60,7 @@ class StudyNoteController extends Controller
             'content' => $request->content,
             'example_code' => $request->example_code,
             'memo' => $request->memo,
+            'image_data' => $request->image_data,
         ]);
 
         return response()->json($studyNote);
@@ -64,7 +71,7 @@ class StudyNoteController extends Controller
         $studyNote->delete();
 
         return response()->json([
-            'message' => '削除しました'
+            'message' => '削除しました',
         ]);
     }
 }
