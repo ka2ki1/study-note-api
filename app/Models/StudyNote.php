@@ -13,5 +13,6 @@ class StudyNote extends Model
         'content',
         'example_code',
         'memo',
+        'image_data',
     ];
 }
